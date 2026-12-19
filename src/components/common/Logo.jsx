@@ -19,7 +19,7 @@ const isHolidaySeason = () => {
 // Hand-placed pixel art (22x14 grid, rendered at 2x), inlined as a data
 // URI so the easter egg needs no asset file.
 const SANTA_HAT_PIXELS =
-  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAcCAYAAAAa/l2sAAAA5ElEQVR4nOWXMQ7CMAxFfxEnYGRmQBUrp2DrFXouTsSKqqpC6lCpI2JhLpNTkRKROEmLw5tjK3mybCdDYPLtZrA5V/X3jJN/xQlakrVvAt3oebe3iitRD4C7aXGGWXUEjGZtjZoobzUAe9PiDDvXcCiz3/ITuvl0DYc2S7VLPB/9m9ljfvgYl57hWGYv1ZUVL86wsfctZZZq19SX5Ruey2zXNgCA4lQASHjSqVf9ullCnuHYE0yH+9Mg5Bqei78zrHYJ7my3xbR9uSLO8OTCXduoXulDqDw64gxPJl0sfLsDIc7wC50NaID7/V7GAAAAAElFTkSuQmCC";
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEIAAAAqCAYAAAAH843fAAABKElEQVR4nO2ZvQrCMBSFb8QncHR2kOLqU7j1FfpKrj6Rg4uUIoKDUBxEujjrcggJGEybpD9wvukuvSmHc5qbVMlAZMvFp+uzZf1SMd9FRGQWu+FUoRBgnnoBVwQOq3XnnoVUumesmNARgEKA6F9fETsOIRHwobhWug6JCR0BKASItmv0GQcfXLuVKz50BKAQICgaQ8XB3ClM3k39Mw7bbPO3Jx0BKARoHY0+43BqGl3vnw9dH8tz9LXoCEAhgNdsPsU4mDuFzxmEjgAUAjgtM+Y43G8XXee7XNc8hkeAQgBroJpKHFJARwAKAdQY4tAW/vJLCIUAKuSvdJ+kiIMJHQEoBLAGqhQ3PyH4XLrGgo4AFAJQCEAhAIUA1pAytuEq9RBlQkcACgG+OzpplY1ooWIAAAAASUVORK5CYII=";
 
 const SantaHat = () => (
   <img className="logo-hat" src={SANTA_HAT_PIXELS} alt="" aria-hidden="true" />
