@@ -159,6 +159,27 @@ flex-shrink: 0;
 .logo-accent {
 font-weight: 400;
 }
+.logo-word {
+position: relative;
+}
+.logo-hat {
+position: absolute;
+height: auto;
+image-rendering: pixelated;
+pointer-events: none;
+animation: logo-hat-bob 2.4s steps(2, end) infinite;
+}
+.logo-hat--hat { left: -7px; top: -7px; width: 26px; }
+.logo-hat--snowflake { left: -5px; top: -7px; width: 20px; }
+.logo-hat--bell { left: -5px; top: -7px; width: 20px; }
+.logo-hat--sleigh { left: -7px; top: -7px; width: 24px; }
+@keyframes logo-hat-bob {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+.logo-hat { animation: none; }
+}
 .logo-gant {
 font-size: 16px;
 font-weight: 300;
