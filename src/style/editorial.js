@@ -45,9 +45,10 @@ export const EditorialStyles = createGlobalStyle`
     opacity: 1;
   }
   body.editorial .logo-hat {
-    left: -5px;
-    top: -6px;
-    width: 18px;
+    content: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAANCAYAAACgu+4kAAAB4ElEQVR4nI2SO2hTcRTGf+efm1STVktLfSR00AYfGMEOoogu0i4uilXQwQd2cXQoDuqguAnugpODoFWLsyBYUbEUFaylEG0l1BJiRG9brUnNvZ9DbVFvQL/pcB4/vgMf1NHxVEbTR0+rp2mN6s1/l/3dqB7oVZhKUBwepeZBOrcRgMb+65HdCGAit1dVAlwg7NdEErFEHKuJ85N5bs1M/XHjFouexrSqLsbzWoCZ8WyuipkRGmg+YFUuy+VMNuJgCXBl3SbGPvq0fhN9hVF2JZcRAE7wg5DiSJ701s0Md+xWXYBfqRF6jhv+O042Zyl+n+dzLVxwYFCzEFUrNMVhILN9CeL69h3R/FxZ12aKHPowZPdmSyYH6WSCNs8Rw3DOiIXGVH6cfufxZmWKc937BWDj5U9qTwmLOeINrQYwkNkhE2SSxnjjCg4/vUmAiC9vweSQgSo+Z3f24F3oPsilB3cpFWYBONHQJjljw9B91jd7dBoIMImg6iMThAsfyHPRHBzb1qWLD2/TnhImkAnT4prwLODrlxKTthp/qhIFPHlVUMvaBpxzdDQ5AnMUZo0gDJku+Nzp7cU5hxRy9fWjaLhOdXZp8GVBY6WSHr94r4nBkX/GOaK35bLObNnzX4c/Ae5Lydv9x27nAAAAAElFTkSuQmCC");
+    left: -6px;
+    top: -5px;
+    width: 16px;
   }
   body.editorial .logo-accent {
     font-weight: 700;

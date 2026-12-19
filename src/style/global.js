@@ -164,9 +164,9 @@ position: relative;
 }
 .logo-hat {
 position: absolute;
-left: -8px;
-top: -8px;
-width: 36px;
+left: -9px;
+top: -7px;
+width: 32px;
 height: auto;
 image-rendering: pixelated;
 pointer-events: none;
