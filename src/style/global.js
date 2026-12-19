@@ -164,9 +164,9 @@ position: relative;
 }
 .logo-hat {
 position: absolute;
-left: -0.34em;
-top: -0.95em;
-width: 1.32em;
+left: -0.32em;
+top: -0.88em;
+width: 1.5em;
 height: auto;
 transform: rotate(-14deg);
 transform-origin: 30% 92%;
