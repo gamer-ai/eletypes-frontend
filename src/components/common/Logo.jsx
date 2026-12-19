@@ -9,6 +9,29 @@ import { getRank, getBestEffectiveWpm } from "../../services/badges";
 import { useLocale } from "../../context/LocaleContext";
 import ProfileModal from "./ProfileModal";
 
+// Holiday easter egg: a Santa hat on the wordmark for Christmas week,
+// Dec 18-26 every year. Date-gated so it appears and leaves on its own.
+const isHolidaySeason = () => {
+  const now = new Date();
+  return now.getMonth() === 11 && now.getDate() >= 18 && now.getDate() <= 26;
+};
+
+const SantaHat = () => (
+  <svg
+    className="logo-hat"
+    viewBox="0 0 48 40"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      d="M8 32 C10 18 16 8 26 5 C33 3 40 6 39 12 C38 17 33 19 30 24 C28 27 28 30 28 32 Z"
+      fill="#c73e3a"
+    />
+    <rect x="4" y="31" width="30" height="7" rx="3.5" fill="#f5f0e6" />
+    <circle cx="39" cy="12" r="5.5" fill="#f5f0e6" />
+  </svg>
+);
+
 const BANNER_DISMISS_KEY = "eletypes-banner-dismissed";
 // Bump when the active banner set changes so previously-dismissed users see
 // the new headline.
@@ -238,7 +261,10 @@ const Logo = ({
         <div className="logo-row">
           <div className="logo-top">
             <h1 className="logo-title">
-              <span className="logo-accent">Ele Types</span>{" "}
+              <span className="logo-word">
+                {isHolidaySeason() && <SantaHat />}
+                <span className="logo-accent">Ele Types</span>
+              </span>{" "}
               <KeyboardAltIcon className="logo-icon" />
             </h1>
             <span className="user-greeting">

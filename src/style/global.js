@@ -159,6 +159,27 @@ flex-shrink: 0;
 .logo-accent {
 font-weight: 400;
 }
+.logo-word {
+position: relative;
+}
+.logo-hat {
+position: absolute;
+left: -0.34em;
+top: -0.95em;
+width: 1.32em;
+height: auto;
+transform: rotate(-14deg);
+transform-origin: 30% 92%;
+pointer-events: none;
+animation: logo-hat-sway 3.2s ease-in-out infinite;
+}
+@keyframes logo-hat-sway {
+0%, 100% { transform: rotate(-14deg); }
+50% { transform: rotate(-9deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+.logo-hat { animation: none; }
+}
 .logo-gant {
 font-size: 16px;
 font-weight: 300;
