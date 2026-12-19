@@ -41,7 +41,12 @@ export const EditorialStyles = createGlobalStyle`
     font-weight: 700;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: ${ink};
+    color: ${ink}
+  body.editorial .logo-hat {
+    left: -3px;
+    top: -16px;
+    width: 34px;
+  };
     opacity: 1;
   }
   body.editorial .logo-accent {

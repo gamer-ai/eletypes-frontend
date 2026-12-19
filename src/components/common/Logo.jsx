@@ -16,30 +16,29 @@ const isHolidaySeason = () => {
   return now.getMonth() === 11 && now.getDate() >= 18 && now.getDate() <= 26;
 };
 
+// Hand-placed pixel art (22x14 grid, rendered at 2x), inlined as a data
+// URI so the easter egg needs no asset file.
+const SANTA_HAT_PIXELS =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAcCAYAAAAa/l2sAAAA5ElEQVR4nOWXMQ7CMAxFfxEnYGRmQBUrp2DrFXouTsSKqqpC6lCpI2JhLpNTkRKROEmLw5tjK3mybCdDYPLtZrA5V/X3jJN/xQlakrVvAt3oebe3iitRD4C7aXGGWXUEjGZtjZoobzUAe9PiDDvXcCiz3/ITuvl0DYc2S7VLPB/9m9ljfvgYl57hWGYv1ZUVL86wsfctZZZq19SX5Ruey2zXNgCA4lQASHjSqVf9ullCnuHYE0yH+9Mg5Bqei78zrHYJ7my3xbR9uSLO8OTCXduoXulDqDw64gxPJl0sfLsDIc7wC50NaID7/V7GAAAAAElFTkSuQmCC";
+
 const SantaHat = () => (
-  <svg
-    className="logo-hat"
-    viewBox="0 0 48 40"
-    aria-hidden="true"
-    focusable="false"
-  >
-    <path
-      d="M8 32 C10 18 16 8 26 5 C33 3 40 6 39 12 C38 17 33 19 30 24 C28 27 28 30 28 32 Z"
-      fill="#c73e3a"
-    />
-    <rect x="4" y="31" width="30" height="7" rx="3.5" fill="#f5f0e6" />
-    <circle cx="39" cy="12" r="5.5" fill="#f5f0e6" />
-  </svg>
+  <img className="logo-hat" src={SANTA_HAT_PIXELS} alt="" aria-hidden="true" />
 );
 
 const BANNER_DISMISS_KEY = "eletypes-banner-dismissed";
 // Bump when the active banner set changes so previously-dismissed users see
 // the new headline.
-const BANNER_VERSION = "banners-v6";
+const BANNER_VERSION = "banners-v7";
 
 // Banner items shown in the header ticker. Old items kept in ALL_NEWS_KEYS
 // for the profile modal so the news log doesn't lose history.
-export const BANNER_KEYS = [
+export const BANNER_KEYS = [];
+
+// All news items including old ones — used by profile modal news tab
+export const ALL_NEWS_KEYS = [
+  ...BANNER_KEYS,
+  // Retired from the header ticker (2026-12-18) — move back to BANNER_KEYS
+  // to restore.
   {
     id: "customization",
     bannerTextKey: "banner_customization",
@@ -51,11 +50,6 @@ export const BANNER_KEYS = [
       { placeholder: "自定义词组" },
     ],
   },
-];
-
-// All news items including old ones — used by profile modal news tab
-export const ALL_NEWS_KEYS = [
-  ...BANNER_KEYS,
   // Temporarily retired from the header ticker (2026-10-16) — move back to
   // BANNER_KEYS to restore.
   {
@@ -224,6 +218,7 @@ const Logo = ({
   const bestEffective = getBestEffectiveWpm();
   const rank = getRank(bestEffective);
   const newsCount = dismissed ? 0 : BANNER_KEYS.length;
+  const holiday = isHolidaySeason();
 
 
   const dismissAll = useCallback(() => {
@@ -262,7 +257,7 @@ const Logo = ({
           <div className="logo-top">
             <h1 className="logo-title">
               <span className="logo-word">
-                {isHolidaySeason() && <SantaHat />}
+                {holiday && <SantaHat />}
                 <span className="logo-accent">Ele Types</span>
               </span>{" "}
               <KeyboardAltIcon className="logo-icon" />
@@ -272,7 +267,7 @@ const Logo = ({
               {t("greeting_suffix")}
             </span>
           </div>
-          {!dismissed && (
+          {!dismissed && BANNER_KEYS.length > 0 && (
             <span className="header-banner">
               <span className="header-banner-prompt">&gt;</span>
               {BANNER_KEYS.map((banner, idx) => {
