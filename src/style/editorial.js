@@ -41,13 +41,13 @@ export const EditorialStyles = createGlobalStyle`
     font-weight: 700;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: ${ink}
-  body.editorial .logo-hat {
-    left: -3px;
-    top: -16px;
-    width: 34px;
-  };
+    color: ${ink};
     opacity: 1;
+  }
+  body.editorial .logo-hat {
+    left: 0px;
+    top: -7px;
+    width: 20px;
   }
   body.editorial .logo-accent {
     font-weight: 700;
