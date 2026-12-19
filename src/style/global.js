@@ -169,7 +169,7 @@ image-rendering: pixelated;
 pointer-events: none;
 animation: logo-hat-bob 2.4s steps(2, end) infinite;
 }
-.logo-hat--hat { left: -9px; top: -7px; width: 32px; }
+.logo-hat--hat { left: -7px; top: -7px; width: 26px; }
 .logo-hat--snowflake { left: -5px; top: -7px; width: 20px; }
 .logo-hat--bell { left: -5px; top: -7px; width: 20px; }
 .logo-hat--sleigh { left: -7px; top: -7px; width: 24px; }
