@@ -9,21 +9,36 @@ import { getRank, getBestEffectiveWpm } from "../../services/badges";
 import { useLocale } from "../../context/LocaleContext";
 import ProfileModal from "./ProfileModal";
 
-// Holiday easter egg: a reindeer on the wordmark for Christmas week,
-// Dec 18-26 every year. Date-gated so it appears and leaves on its own.
+// Holiday easter egg: a random pixel ornament on the wordmark for
+// Christmas week, Dec 18-26 every year. Date-gated so it appears and
+// leaves on its own; one ornament is picked at random per page load.
 const isHolidaySeason = () => {
   const now = new Date();
   return now.getMonth() === 11 && now.getDate() >= 18 && now.getDate() <= 26;
 };
 
-// Pixel reindeer sampled at display size, inlined as a data URI so
-// the easter egg needs no asset file.
-const HOLIDAY_PIXELS =
-  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAYCAYAAAD6S912AAAEWklEQVR4nJWVW2xUVRSGv33OGWovdKCXaWml1MDQC22FUC4i0GJsA8VAiQqKQIw+8ELSileMAREIifEStFpfTDAk3pAYiGhLQSpFGShQKL0E0NJCS0uBmV6nnZlz9vYBW6xTiKyntZP1/3v9a62sBf+yQNN+xQOa+5fXR2C0Ieen4lxl+N0Pyoem4NDGJ4dJjSEnM2syPW2XeTElQV3w2DjT2SLuR5Q1foJanhUFmkZKxsTRgy5+slp1uT5QAH3H37un/K6KTXdizpaoyyVrRpcM4MydhftCDX2/71TNVdUAFMQlqIvvL1MAja4yBXCtthFfzceqpbKC+PSR2Y0qq3z9XJWdN4P81aXs3rwYpRRCUwz0mqz/tIbyr1Zx9sh5FpeeCMILgJzYBHVgz/MsX/MNlbeuC4CZkTFq91uzsRQgJMISaLpACo11209yvv/mnTgDVf7DBgpf2sdxd7sQde/mq9+OtBCQJvkFTkyp6LzmwTEpCpCAgcRAw4/EQBcSIXTarnSQ+HAUmg0qDv6FbmgsyJ2EyLA71IUTnwLQf7CMOVsP8u3b2Xg6exgXG4EQBpaSCG2o3BJ3WxcxCVGs3ObixKZ8IlcWIqRi5oKNdyRnRUxQJUWP4rvtwe8ZYGJWPC/sqGaMz8PubU8h/6mUUiabS45y6VYYe7fO4cq5dkKjQ4mZ4mTtOxXUeTuEBlDb1y4W7igTeV+cFEPND5iS0j+aQJgIKcFvoilY92UVUoCOACR5n7vEjI17RJ23QwSNzVCXdKlReqqBtYtmo1mS9DUbyHi5GKFgU+ESXtnzK5YlUFIPmpCgttdvz1dp/kyYFEcgKYBt2nx8eUX0unuIOV1Kt+sI43rjUU3tNOq1TNtSPoIjKMNLZ66DzQaajm3afIQQFDU280anGzQd+7wlmFKCJmiubw3KMIhwxY914ljLYXxJAVB+lFLUhofQEBaKQCIsE5Xk51hrJUu/rx99sP9r9mWJKnp8FLtCHBQ8uwgtdQZYJvLPGvZ9d5Ti7g56LR+9+5r/H+FDyxJVWHQIEbEGUfEGXW0Buq4HmDxrLP5BjdbTfQxaAQb2Xw3CB0kG+GxgLJ4qD521Xm5cM/H1aITbQ+ho9dNa10W3y81H3aGjQe/uwyHLjHSozCwHtTnJNDXcZm5GNj6vH4VFdnUVydnjONdsMmtmNGmnIlWjt0fcl/DN3Hg0JAjJlLRoYgueRpg6Egvf4XKEEUZSbgQ3r3rZWjidlV8fu7fkDLtD5RZk0lDvRUiF0uFA8asoAzRjDFtIpGnnDYzz0N9n8cQz08mwO0ZfsKnhsap3cIDnPqzGmRpCd7sHqSST0+PoP32UQdchrMQIpoZb7LKPITE5kuWv/UxAWKSExQyTjtC/0DlFWRasmmij5FQnj8SGEDADLE0eC5qgrM2Psvw03zIpmh3H3lYTTdepvNh47/uzYt7jw7/lpKaonKnOu++pKSo3LX34/ZjTGXR3/gYj0NQw3p6pywAAAABJRU5ErkJggg==";
+// Pixel ornaments sampled at display size, inlined as data URIs so the
+// easter egg needs no asset files.
+const HOLIDAY_ORNAMENTS = [
+  { id: "hat", src: "data:image/png;base64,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" },
+  { id: "snowflake", src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAWCAYAAADAQbwGAAADO0lEQVR4nJ3UX0zVZRjA8ecHlAx/cP4geJBkh7Wm688mI3eWhotDU/5lsxjW5KLcWsNF6NpaYOVybbSsLlpzXnSMyk3rRq0bLkpZkNlc69/mERTQiAOdc4acczj/fn/ebxctNgLl2HP57n0/7/M+755HJMc44dvFoap6VtqXlyu4Z5Uhz6YL5L2S5gW0wnX/kgtyBnsuhuRSNCnvp6blQkE9h/JrCT1ULYP52xahOYF60UbeCnRLccFdMmX+IIMkxUAJaxzymP2dlmtSi+KUtom1xT6OX5/DSt3gQH4Nxas3r1jTW8bHVyZpPxgma6Ww56+j/C2MPPDk7cEnXpmkP2ZgkgFSiIgMhOYRETk3BpaVhfQkCgNnUc2y2KIaJpJRqSzIk8Onlfy7O3BkUoYmQvjv1bS8fMRbvV/ytLu1udTPK9dufdkOvp9OosigyPBg7afEZ4J0HTlPAgiMJQHY/cYUZ0MmIiKj6eztn12q1yIiUlXehLKTbOu4SFvPKCf+sCkr2coa5+NYdoLmPUN4KxupcDyKYWdRZLAxl+J9Q2F+jKVwrK5B1xuYms/w6+xN0sCZhMHuAzM41+/DXbiZeRRZFIFrcTylTctn6t/7C0eDUV79KojX20rMNokbFn/OZXh3OM5AEr74bQLN/RJ6YRNzprU8VO7YjmGnERF5+eRNqjzNnLo6i6Xg8nSM8Wiap18bYf9ACN/O8zTuDS5AT7197Rao04+NyU9/pUhkFZ7SFrqPRxgegWd6x+l4/QbuQh9KWdiYPN87sxRq29m5sLixug/b/ufXPO7tHLtq4nRv4c3AGAcHQzS+OMpgxKDvUobOz6apKN2xdDgMD12WSpefjjNhrkz0aO2BuHjXtbKp7qi8U98iRZTI7yNp0bUKyaYN6f/EkGQsLWe7OkV33CcbNnSt3H73eFpRSqGUha/hc84FoX3fNxwbi7HO1UhgPEb317OUO/131su93xooDD764CRTCYVSChERSOHQ67BMiy8jydzQ/nCCtXodHX0RLoSjiIjs6okgIvLchzO49EdwFW1Bkck9S2WZZBVUlT+Mv+3wsgfLSrbmDoKJY5Xv/8+8/0bDC8E7xv4G+YQR74a8ZMcAAAAASUVORK5CYII=" },
+  { id: "bell", src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAATCAYAAACQjC21AAADY0lEQVR4nJWUXUybVRjHf+dtaaF8DyhkswUBUUDcQBd1bsYl3MyLZc5gXLJd+BmTGS800Yku0fiVOKPeTGPkYjFmWebnsgk3RjSKNzhKGCOMr/LVBmZp2d62b9u37/t4NeJAqv6uzsk5+Z08/3POAzkwHvCJPPGQ5NqzHi3XYjpikxybI75925r02jMH//sBbwYaxHNoq7R/VC07SotEHrtHYm0+CRZWyZC7RszBb+UIhTmF6sbA3blN2g6YZF1ghoTGdyyWLJOvvB6iusbzhk7/rmp2DcwRcWeZOfgg5NkQS6DOB9QGIYD/WKkYSRdOu5ilAZ3DgSQ2TkbIYmk2F1sr6bwU4esSF71mHodaPJi6xZ7lKCPXjJtcNxG+rV6uN9fJ8havvEql1HuQ5IVCubXAIS+pCsm0+SXR4RNjp18+pmrzCN5SlaI33CKxBp9MnkBkbLeIeUGy412Snjksg0c98rSqlDtVsXS4iuRHh1d8O2tl+0m/vPzpUwLrbvm4RNSxoM7Kd6/QeOBhaDgOwR6UZZC3MkHT/Rb9hSs8Ky4MM8tJK8ViRQyXleBn6duYIUBjeZH88WUBpZ2nkOnPUZaJbeiAQSY0zuqCjvaul95lmyc7oHyPg7IKCA6myJe8jcL0uQpx1rai3GVgZsDKIGYCJI2xOEF0JsXUVB11fas4rHxqQ2HleNQr1jdX1YaSZXKvuPzNqKajqGwabAsxE2hkiAenic0mWZlU+KuCFGkFuLUM7bAmWxPa8U/EHmqR3tf7sYtLmPvwcSSbBlMHSaPPzeBUFgDLS0I2K3hnQ6pmIaIC62JTEmiVpJ7Ac+/b2BYQPk3ipyuww83V78fw7W8luzBLNGgQumwTiyr2nZdN35ya6kbO/KJxasRGnCVcPm3irtuLpFKgMpgLFzn3mUH9Vo3wvE3LXdD4/sbs14QA7VVF0tUUR1QePcM2AL++BtV3VyNYhAMRsCzGfteovcOm9YPNhRpA4M+46h5A1XjymV56j+lL+xj9zaL2kRhX+pZxOGwkqTg7qliNb/7D1oQ3ODHkQOZ/QBmruJ0OjtyeYn8P3PdGAZMTQleLTfWW3N3L+ffJeGRVhb4YlqX5FDHD4uwQdHfCYjzJmfEyXth9Hfhf/fafaS53y+iLSoaf+3fbX9N9pNT7oc+IAAAAAElFTkSuQmCC" },
+  { id: "sleigh", src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAUCAYAAACXtf2DAAAD7ElEQVR4nK2VbUxbVRjH/+f29tKWtrSFvtxLX1bK4grLMHzQMSIaXAZG4/Al7MOCQyNmW6YBlxiMHzSRmPnBGM0k04BmYpRNi1niEpe4F42RLyZAHVNciHNMWTbapV0oo/Tev1+ASdw04P7JSZ4PJ//fOc9znvMI3E4PWIgbCpRwFvmjELfdtxaZnotzc0LjfuGlNhBmY2Id74jx3Y4wpS0VXB8PEvFqPg0/EY0R96+j+73KNUEkALh61MseD5hwuoFaG2p6Nbj+TOFgZTne+C0D5yYfzr0CPOJ0rRoizffKHO26Adc1DcG+izBOLeDJBy/hmazA8HQamigCMyYEvBKObyhDVGBVEFHhCHG4/RL0a2Zkj7uwvvc6bN9Uw1V7FbMHckjPObBQCkxNzOEtIdAgS3hN3MBkfmZ1hf/pYXDMpZF1TeREHa3bqok9cXbDx1BxgFNWPzP7NnJfVKZxeQejcvnq0qU6K/k5fBz3aEw4opxPVtOkhnhe8tDjcNOov4dZr5d9fonGcJRGfS3dtuAyZFMwTj7aysKH1luDS61BDspBjrpD5LlGTpQE+LJQySELh5Uw+xCgccTFYbPKAaGxBT7WyEG2mcrJ7a3MBKr4Lkrpc8ZWAOSlgKIIPxeyaP1YxvQXZxA5aMfOLjsWLubxUd5AkzCA/DxShgVTMDD4dQZmlwMj9Ta8few0focVJlhwJTu5ojbSUpDOTYruHh/GezNQO7pw9nkraACvdqq4YCqgzCwj1maBToFhLCCVKEDKBbGHBVyAgm1SHk1mCWpxmLcEAEC/vQ02fw6HtUGMzOnI5YknXAZOfA/0FBS8IymQjAW4ZAPadht2NaawH8DeMgMVLglndAm8mZSbus8TXaZ6lXI+blKZ7jbxBQTZjyB/dKh8XYRonAxw9nwdv1R83CtpLLwv8Qeryk+hcRei7IBKAOAxOwuHFEaw2DP65TY2OcBdO1p4/U2ZeipJziT5bMjNQo+LL4kAPxBhjjlVjjsD5L0PcY8UpjFk4QF5HXciyBhKlw+Z63QSAH7Z/bem/KMVXJhq5K/NZjKVpL64OJNkmS3CbKdgpwhxtwixA2HqX5VwYiv4lCjnYKWFh8MWxqyhZUO/LcytFu2fT9Zjr+SVdoX5AbDKHloB6o9Y2AA/v6s2M6KEaaSTbC6JUz+kEAASdxXxk3LB05stHGuQ/rsRNwBkqpOzRx5bhIzy1DYsxmepp5JshoVD28Hxz15c+5e+pchB/YSbNbYIC98Glm+lp5JUHVGWKH5mBlr+/8xQ7TFOtwsWTnq5yRahkT7LquIY9UQRN66vujNDaUlxq48jzTLjwvavxn8BTWn8216GYyIAAAAASUVORK5CYII=" },
+];
 
-const HolidayDeer = () => (
-  <img className="logo-hat" src={HOLIDAY_PIXELS} alt="" aria-hidden="true" />
-);
+const HolidayOrnament = () => {
+  const [ornament] = useState(
+    () => HOLIDAY_ORNAMENTS[Math.floor(Math.random() * HOLIDAY_ORNAMENTS.length)]
+  );
+  return (
+    <img
+      className={`logo-hat logo-hat--${ornament.id}`}
+      src={ornament.src}
+      alt=""
+      aria-hidden="true"
+    />
+  );
+};
 
 const BANNER_DISMISS_KEY = "eletypes-banner-dismissed";
 // Bump when the active banner set changes so previously-dismissed users see
@@ -257,7 +272,7 @@ const Logo = ({
           <div className="logo-top">
             <h1 className="logo-title">
               <span className="logo-word">
-                {holiday && <HolidayDeer />}
+                {holiday && <HolidayOrnament />}
                 <span className="logo-accent">Ele Types</span>
               </span>{" "}
               <KeyboardAltIcon className="logo-icon" />

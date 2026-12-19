@@ -164,14 +164,15 @@ position: relative;
 }
 .logo-hat {
 position: absolute;
-left: -3px;
-top: -8px;
-width: 20px;
 height: auto;
 image-rendering: pixelated;
 pointer-events: none;
 animation: logo-hat-bob 2.4s steps(2, end) infinite;
 }
+.logo-hat--hat { left: -9px; top: -7px; width: 32px; }
+.logo-hat--snowflake { left: -5px; top: -7px; width: 20px; }
+.logo-hat--bell { left: -5px; top: -7px; width: 20px; }
+.logo-hat--sleigh { left: -7px; top: -7px; width: 24px; }
 @keyframes logo-hat-bob {
 0%, 100% { transform: translateY(0); }
 50% { transform: translateY(-1px); }
