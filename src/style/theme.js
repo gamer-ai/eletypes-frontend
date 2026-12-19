@@ -290,10 +290,10 @@ const themesOptions = [
   { value: lumiflexTheme, label: "Lumiflex" },
   { value: opulentoTheme, label: "Opulento" },
   { value: velustroTheme, label: "Velustro" },
-  { value: editorialTheme, label: "Editorial", isNew: true },
-  { value: inkTheme, label: "Ink", isNew: true },
-  { value: mossTheme, label: "Moss", isNew: true },
-  { value: clayTheme, label: "Clay", isNew: true },
+  { value: editorialTheme, label: "Editorial" },
+  { value: inkTheme, label: "Ink" },
+  { value: mossTheme, label: "Moss" },
+  { value: clayTheme, label: "Clay" },
 ];
 
 export {
