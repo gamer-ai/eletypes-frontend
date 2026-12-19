@@ -16,10 +16,10 @@ const isHolidaySeason = () => {
   return now.getMonth() === 11 && now.getDate() >= 18 && now.getDate() <= 26;
 };
 
-// Hand-placed pixel art (22x14 grid, rendered at 2x), inlined as a data
+// Hand-placed pixel art (24x17 grid, rendered at 3x), inlined as a data
 // URI so the easter egg needs no asset file.
 const SANTA_HAT_PIXELS =
-  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEIAAAAqCAYAAAAH843fAAABKElEQVR4nO2ZvQrCMBSFb8QncHR2kOLqU7j1FfpKrj6Rg4uUIoKDUBxEujjrcggJGEybpD9wvukuvSmHc5qbVMlAZMvFp+uzZf1SMd9FRGQWu+FUoRBgnnoBVwQOq3XnnoVUumesmNARgEKA6F9fETsOIRHwobhWug6JCR0BKASItmv0GQcfXLuVKz50BKAQICgaQ8XB3ClM3k39Mw7bbPO3Jx0BKARoHY0+43BqGl3vnw9dH8tz9LXoCEAhgNdsPsU4mDuFzxmEjgAUAjgtM+Y43G8XXee7XNc8hkeAQgBroJpKHFJARwAKAdQY4tAW/vJLCIUAKuSvdJ+kiIMJHQEoBLAGqhQ3PyH4XLrGgo4AFAJQCEAhAIUA1pAytuEq9RBlQkcACgG+OzpplY1ooWIAAAAASUVORK5CYII=";
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAAzCAYAAAA0CE5FAAABpklEQVR4nO2asUpDQRBFE3lYWdhoIQT8BEklpE9hSG/jR/gl4l9Y2GohmM5W8gmCkIBpRKzSaLfcgMPdYWfdEO6phpC3+7jMye7bl35vy7g4Ov2JGOdx9daPGGcvYpBdRgERulYTWyrdXV79+f3l7Nk7RRq/RDd1EEEBEUJ+6XNBrQJVolx/LFLt1U0dRFBAhOqKWVrVUCkHr27qIIICIlTZKKJWN8cn6fNWWpWgDiIoIEKYYpZWyMvnd6pHhwdRU1NwXi/qIIICIhQp5tXqfv2V6lGvrmLWvHoWC0YBEdyK5WhlPe9EHchbRGmFqIMICoiQpViJVrWpoRWiDiIoIIKpmLXioErILmmFqIMICoiwoRhq9fD+6hpoMhiGvOq1+E+tEHUQQQERuhKtELw2SrdWWiHqIIICIhSdKD7N16ken+27rrU2nDnUODaxtFUHERQQIUsxVAlBrSaDYaqtU8SSVbIGeM8W6iCCAiJ0qANu8FAHVAl1s7TaZrz3rA4iKCDCxipm6Wbh1SpnNSzBGv92ep5qvXoORgERmv3TvhVSLBgFRPgFCK3Dh0CrFp4AAAAASUVORK5CYII=";
 
 const SantaHat = () => (
   <img className="logo-hat" src={SANTA_HAT_PIXELS} alt="" aria-hidden="true" />
