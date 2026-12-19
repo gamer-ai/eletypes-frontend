@@ -164,19 +164,17 @@ position: relative;
 }
 .logo-hat {
 position: absolute;
-left: -9px;
+left: -8px;
 top: -8px;
-width: 32px;
+width: 36px;
 height: auto;
 image-rendering: pixelated;
-transform: rotate(-7deg);
-transform-origin: 30% 92%;
 pointer-events: none;
-animation: logo-hat-sway 3.2s ease-in-out infinite;
+animation: logo-hat-bob 2.4s steps(2, end) infinite;
 }
-@keyframes logo-hat-sway {
-0%, 100% { transform: rotate(-7deg); }
-50% { transform: rotate(-3deg); }
+@keyframes logo-hat-bob {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-1px); }
 }
 @media (prefers-reduced-motion: reduce) {
 .logo-hat { animation: none; }

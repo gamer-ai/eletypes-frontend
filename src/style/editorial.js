@@ -45,9 +45,9 @@ export const EditorialStyles = createGlobalStyle`
     opacity: 1;
   }
   body.editorial .logo-hat {
-    left: -7px;
-    top: -7px;
-    width: 24px;
+    left: -5px;
+    top: -6px;
+    width: 18px;
   }
   body.editorial .logo-accent {
     font-weight: 700;
